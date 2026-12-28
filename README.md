@@ -71,6 +71,20 @@ Python 3 with assertions enabled (no `-O`). The first four need only the standar
 [`certify_small.log`](certify_small.log). In that program floating-point linear programming only proposes candidates, and every
 decision is then checked in integer arithmetic. The log holds counts, not one certificate per function.
 
+## Lean 4 formalisation
+
+The folder [`lean/`](lean/README.md) holds a proof checked by Lean 4 with Mathlib, without `sorry` or added axioms.
+
+**Machine-checked:** the example of dimension 10 is extremal with deficiency 2/99, Conjecture 3.7 is false, and parts (a)
+and (b) of the theorem hold, including the unbounded numerators. Google DeepMind's
+[formal-papers-2022](https://github.com/google-deepmind/formal-papers-2022) states the same conjecture in Lean without
+settling it. We prove that its statement is equivalent to ours, hence false too.
+
+**Not formalised:** part (c), the uniqueness of the optimal cover, the link with threshold functions, and the example of
+dimension 118. For these, rely on the article and the programs above.
+
+[`lean/README.md`](lean/README.md) says which file to read, how to build it, and which statement matches which theorem.
+
 ## What is new and what is not
 
 **Taken from earlier work**
@@ -95,11 +109,14 @@ We make no claim of priority. Our literature search was limited: it did not cove
 
 ## Use of AI systems
 
-The results were found and checked with AI systems (Claude Opus 5.6, GPT-6.3 Astra). The article and the programs were
-written by AI systems too. The article has not been peer reviewed. The programs and the hand proof above are there so
-that nobody has to take this on trust.
+The results were found and checked with AI systems (Claude Opus 5.6, GPT-6.3 Astra). The article, the programs
+and the Lean files were written by AI systems too. The article has not been peer reviewed. The programs, the hand proof
+above and the Lean proof are there so that nobody has to take this on trust. Lean checks the proofs, not that the
+definitions say what the paper means: for that, read `lean/ExtremalDeficiency/Statement.lean`.
 
 ## Licence
 
-The programs are under the MIT licence ([`LICENSE`](LICENSE)). The article, its figures and this page are under
+The programs and the Lean files are under the MIT licence ([`LICENSE`](LICENSE)), with one exception: the definitions
+copied from Google DeepMind in `lean/ExtremalDeficiency/FormalPapers.lean` are under the Apache License 2.0
+([`lean/LICENSE-APACHE-2.0`](lean/LICENSE-APACHE-2.0)). The article, its figures and this page are under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([`LICENSE-CC-BY-4.0`](LICENSE-CC-BY-4.0)). © 2026 Martin Bonan.

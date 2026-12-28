@@ -1,0 +1,45 @@
+$ rm -rf .lake/build && lake build
+ℹ [6374/6390] Built ExtremalDeficiency.Statement (381ms)
+ℹ [6376/6390] Built ExtremalDeficiency.Basic (783ms)
+ℹ [6378/6390] Built ExtremalDeficiency.Extension (1.2s)
+ℹ [6380/6390] Built ExtremalDeficiency.Game (1.5s)
+ℹ [6382/6390] Built ExtremalDeficiency.Family (1.7s)
+ℹ [6384/6390] Built ExtremalDeficiency.Main (667ms)
+ℹ [6386/6390] Built ExtremalDeficiency.FormalPapers (752ms)
+ℹ [6388/6390] Built ExtremalDeficiency (575ms)
+Build completed successfully (6390 jobs).
+
+real	0m7.058s
+user	0m9.757s
+sys	0m1.794s
+
+$ lake env lean Axioms.lean
+'ExtremalMatrix.maximumAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremalMatrix.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremalMatrix.not_conjecture37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremalMatrix.theoremA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremalMatrix.theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremalMatrix.numeratorUnbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremalMatrix.formalPapers_conjecture_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExtremalMatrix.not_unitFractionDeficiencyConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env leanchecker ExtremalDeficiency.Statement
+ok
+
+$ lake env leanchecker ExtremalDeficiency.Basic
+ok
+
+$ lake env leanchecker ExtremalDeficiency.Game
+ok
+
+$ lake env leanchecker ExtremalDeficiency.Extension
+ok
+
+$ lake env leanchecker ExtremalDeficiency.Family
+ok
+
+$ lake env leanchecker ExtremalDeficiency.Main
+ok
+
+$ lake env leanchecker ExtremalDeficiency.FormalPapers
+ok
