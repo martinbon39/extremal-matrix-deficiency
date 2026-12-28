@@ -1,0 +1,10 @@
+assertions enabled: True | python 3.14.4 numpy 2.5.5 scipy 1.18.1 python-flint 0.9.0
+d=1 canonical=1 without_dummy=1 rejected_in_sorted_cone=0 largest_m_without_dummy=1 attained_by=[1]/1 COMPLETED 0s
+d=2 canonical=1 without_dummy=0 rejected_in_sorted_cone=1 largest_m_without_dummy=0 attained_by=None/None COMPLETED 0s
+d=3 canonical=2 without_dummy=1 rejected_in_sorted_cone=0 largest_m_without_dummy=2 attained_by=[1, 1, 1]/1 COMPLETED 0s
+d=4 canonical=3 without_dummy=1 rejected_in_sorted_cone=0 largest_m_without_dummy=3 attained_by=[1, 1, 1, 2]/1 COMPLETED 0s
+d=5 canonical=7 without_dummy=4 rejected_in_sorted_cone=0 largest_m_without_dummy=5 attained_by=[1, 1, 2, 2, 3]/1 COMPLETED 0s
+d=6 canonical=21 without_dummy=14 rejected_in_sorted_cone=0 largest_m_without_dummy=9 attained_by=[1, 2, 2, 3, 4, 5]/1 COMPLETED 0s
+d=7 canonical=135 without_dummy=114 rejected_in_sorted_cone=0 largest_m_without_dummy=18 attained_by=[2, 3, 4, 5, 6, 7, 8]/1 COMPLETED 0s
+d=8 canonical=2470 without_dummy=2335 rejected_in_sorted_cone=0 largest_m_without_dummy=40 attained_by=[2, 5, 6, 8, 11, 14, 15, 18]/1 COMPLETED 2s
+d=9 canonical=175428 without_dummy=172958 rejected_in_sorted_cone=99783 largest_m_without_dummy=105 attained_by=[11, 15, 18, 20, 24, 27, 28, 32, 34]/1 COMPLETED 155s

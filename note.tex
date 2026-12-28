@@ -1,0 +1,412 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\co}[1]{\overline{#1}}
+\newcommand{\bits}[1]{\texttt{#1}}
+\title{The deficiency of an extremal multidimensional matrix\\ need not be a unit fraction}
+\author{Martin Bonan}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A $d$-dimensional $(0,1)$-matrix of order $n$ is extremal if it contains no polydiagonal (a fractional
+diagonal) but gains one as soon as any entry is added to its support. Its deficiency is $n$ minus the
+largest weight of a fractional partial diagonal. Taranenko conjectured that the deficiency is always $1/m$
+for a positive integer $m$. We give a counterexample: an extremal matrix of order $2$ and dimension $10$ with
+deficiency $2/99$ and a certificate verifiable by hand. Taranenko's constructions give the same deficiency for every
+$n\ge2$ and $d\ge10$. For each integer $k\ge1$ we construct an example of order $2$ and dimension $10k+1$ with deficiency
+$(2/111)^k$, so the numerator in lowest terms is unbounded. A computer-assisted proof shows that $10$ is the least
+dimension of an order-$2$ counterexample. A weighted game printed by Freixas and Kurz before the conjecture was stated also yields a counterexample, in dimension $118$,
+after a short step: we adjoin one voter, choose a new threshold and prove optimality. We have not found this consequence stated
+anywhere.
+\end{abstract}
+
+\section{Introduction}
+
+The K\"onig--Hall--Egerv\'ary theorem yields a characterisation of the balanced bipartite graphs that are edge-maximal
+subject to having no perfect matching. In \cite{T1}, Taranenko studies the analogous question for fractional perfect matchings of
+balanced $d$-partite $d$-uniform hypergraphs, in the language of multidimensional matrices, and states several
+conjectures. One of them \cite[Conjecture~3.7, arXiv version~2]{T1} reads:
+\begin{quote}
+The deficiency $\delta$ of any extremal matrix is equal to $1/m$ for some $m\in\mathbb N$.
+\end{quote}
+The statement is recalled in \cite{T2}, where Taranenko refutes two companion conjectures (3.4, on the
+uniqueness of the optimal cover, and 3.9, on its entries being integer multiples of $\delta$) and leaves this one open.
+It holds for $d=2$, where the deficiency is always $1$, and for deficiencies at least $1/3$ \cite[Theorem~3.2 and the discussion following it, Theorem~5.8]{T1}.
+
+\begin{theorem}\label{main}
+{\rm(a)} For all $n\ge2$ and $d\ge10$ there is an extremal $d$-dimensional matrix of order $n$ with
+deficiency $2/99$.
+{\rm(b)} For all $k\ge1$, $n\ge2$ and $d\ge10k+1$ there is one with deficiency $(2/111)^k$. In particular the
+numerator of the deficiency, in lowest terms, is unbounded.
+{\rm(c)} Every extremal matrix of order $2$ and dimension at most $9$ has deficiency $1/m$ with $m$ an integer.
+\end{theorem}
+
+Parts (a) and (b) are proved by hand in Sections~\ref{ex}--\ref{fam}. Part (c) is computer-assisted
+(Section~\ref{min}). The falsity of the conjecture also follows, after a short step, from a game printed earlier by Freixas and
+Kurz~\cite{FK}. Section~\ref{prior} gives this step and explains how part~(c) also follows from the tables of Muroga, Tsuboi and Baugh~\cite{MTB}.
+
+\section{Definitions}\label{def}
+
+Let $A$ be a $d$-dimensional $(0,1)$-matrix of order $n$, with entries indexed by $\alpha\in\{0,\dots,n-1\}^d$.
+For a direction $i$ and a level $j$, the \emph{hyperplane} $\Gamma_{i,j}$ is the set of $\alpha$ with
+$\alpha_i=j$. A \emph{polyplex} in $A$ is a nonnegative weighting $K$ of $\supp(A)$ whose sum over each
+hyperplane is at most $1$. Its \emph{weight} $|K|$ is the sum of all its values. We extend $K$ by zero off the support and put
+$K(E)=\sum_{\alpha\in E}K(\alpha)$. A \emph{polydiagonal} is a
+polyplex of weight $n$; equivalently, all its hyperplane sums are $1$. The matrix $A$ is \emph{extremal} if it
+has no polydiagonal and if adding any missing entry to its support creates one. The \emph{deficiency} of an
+extremal matrix is $\delta=n-\max|K|>0$.
+
+A \emph{cover} of $A$ is a family of numbers $\lambda_{i,j}\ge0$ with
+$C(\alpha):=\sum_i\lambda_{i,\alpha_i}\ge1$ for all $\alpha\in\supp(A)$. Its weight is
+$|\lambda|=\sum_{i,j}\lambda_{i,j}$. For every polyplex $K$ and every cover $\lambda$,
+\begin{equation}\label{dual}
+|K|\le\sum_\alpha K(\alpha)C(\alpha)=\sum_{i,j}\lambda_{i,j}\,K(\Gamma_{i,j})\le|\lambda| .
+\end{equation}
+So a polyplex and a cover of equal weight are both optimal. In that case $C(\alpha)=1$ wherever
+$K(\alpha)>0$, and $\lambda_{i,j}=0$ wherever $K(\Gamma_{i,j})<1$. By linear programming duality an optimal pair
+always exists.
+
+For $n=2$ we write $\co\alpha$ for the complement of $\alpha\in\{0,1\}^d$. If both entries belong to the support,
+assigning weight $1$ to each gives a polydiagonal. We identify $\alpha$ with a bit string, or with the set of directions where it is $1$.
+
+\section{The example in dimension 10}\label{ex}
+
+\begin{example}\label{ten}
+Let $L=(39,35,29,25,25,17,12,8,3,3)$, of sum $196$. Let $A$ be the matrix of order $2$ and dimension
+$10$ whose support is $\{\alpha: L\cdot\alpha\ge99\}$.
+\end{example}
+
+\begin{table}[ht]\centering
+\begin{tabular}{cr@{\qquad\qquad}cr}
+\toprule
+$\alpha$ & $99K(\alpha)$ & $\alpha$ & $99K(\alpha)$\\
+\midrule
+\bits{1101000000} & 4  & \bits{0011110001} & 3\\
+\bits{1100100000} & 10 & \bits{1010100011} & 21\\
+\bits{1100010100} & 37 & \bits{0110011011} & 29\\
+\bits{0011101100} & 43 & \bits{1001011011} & 27\\
+\bits{0011110010} & 3  & \bits{0101100111} & 19\\
+\bottomrule
+\end{tabular}
+\caption{An optimal polyplex of Example~\ref{ten}.}\label{tab}
+\end{table}
+
+\begin{proposition}\label{p10}
+The matrix $A$ is extremal, its deficiency is $2/99$, and its optimal cover is unique.
+\end{proposition}
+
+\begin{proof}
+\emph{No subset of the ten positions of $L$ has weight $98$.} The last five weights $17,12,8,3,3$ have sum $43$, so the first five would have
+a sum in $[55,98]$. The possible values are $60$, $64$, $68$, $74$, $79$, $85$, $89$, $93$, which leaves $38$, $34$, $30$, $24$, $19$, $13$, $9$, $5$ for the last
+five. Taking complements within the last five, it is enough to exclude $5,9,13,19$. The subset sums of
+$(17,12,8,3,3)$ up to $20$ are $0,3,6,8,11,12,14,15,17,18,20$.
+
+\emph{Extremality.} Since $L\cdot\alpha+L\cdot\co\alpha=196$ and $98$ is not attained, exactly one of $\alpha$, $\co\alpha$ is in
+the support. Adding a missing $\alpha$ therefore creates the polydiagonal $\{\alpha,\co\alpha\}$. The cover
+$\lambda_{i,1}=L_i/99$, $\lambda_{i,0}=0$ has weight $196/99<2$, so by~\eqref{dual} there is no polydiagonal in $A$.
+
+\emph{Deficiency.} Each string $\alpha$ in Table~\ref{tab} satisfies $L\cdot\alpha=99$. In each direction $i$, the
+numerators of the strings with $\alpha_i=1$ add up to $99$ and the others to $97$. So $K$ is a polyplex, of weight
+$196/99$, the weight of the cover. Hence $\delta=2-196/99=2/99$.
+
+\emph{Uniqueness.} All sums over the hyperplanes $\Gamma_{i,0}$ are $97/99<1$, so an optimal cover vanishes there. Its other
+ten entries satisfy $C(\alpha)=1$ for the ten strings of the table. The determinant of this system is $-99$ (rows
+read down the left block of Table~\ref{tab}, then down the right block), so the solution is unique.
+\end{proof}
+
+Since $\lambda_{1,1}/\delta=39/2$, the entries of the unique optimal cover are not all integer multiples of $\delta$. This
+gives another example violating \cite[Conjecture~3.9]{T1}, already disproved in \cite{T2}.
+
+\section{Larger orders and dimensions}\label{ext}
+
+Both lemmas below are due to Taranenko: Lemma~\ref{order} is Construction~6.2(2) with Theorem~6.3 of \cite{T1}, and
+Lemma~\ref{dim} is one direction of Construction~6.1. We include short proofs to keep the note self-contained. We
+write $e(\alpha)$ for the unit mass at $\alpha$.
+
+\begin{lemma}\label{order}
+Let $A=\{\alpha:C(\alpha)\ge1\}$ be extremal of order $n$ and deficiency $\delta$, where the cover $\lambda$ has weight
+$n-\delta$ and $\lambda_{i,0}=0$ for $i\ge2$. Add a level $*$ in every direction, with $\lambda_{1,*}=1$ and $\lambda_{i,*}=0$ for
+$i\ge2$, and let $B=\{\beta:C(\beta)\ge1\}$, of order $n+1$. Then $B$ is extremal of deficiency $\delta$ and satisfies the same
+hypotheses.
+\end{lemma}
+
+\begin{proof}
+The extended cover has weight $n+1-\delta$. An optimal polyplex of $A$ together with $e(u)$, $u=(*,\dots,*)$, has the
+same weight. So the maximum is $n+1-\delta<n+1$. Let $\beta$ be a missing entry of $B$. Then $\beta_1\ne*$. Let
+$I=\{i\ge2:\beta_i=*\}$, and let $\beta'$ be $\beta$ with $*$ replaced by $0$ in the directions of $I$. Since $C(\beta')=C(\beta)<1$, the
+entry $\beta'$ is missing in $A$, and $A$ with $\beta'$ added has a polydiagonal $K$. Put $k=K(\beta')\in[0,1]$. Let $\gamma_1=*$,
+$\gamma_i=0$ for $i\in I$, and $\gamma_i=*$ for the other $i\ge2$. Then
+\[
+K-k\,e(\beta')+k\,e(\beta)+k\,e(\gamma)+(1-k)\,e(u)
+\]
+is a polydiagonal of $B$ with $\beta$ added (coinciding points add up). Indeed $\gamma$ and $u$ are in $\supp(B)$, because their first level is $*$. In direction $1$ and
+in the directions outside $I$, the old sums are unchanged and level $*$ receives $k+(1-k)=1$. In a direction of
+$I$, level $0$ loses $k$ and regains it from $\gamma$, and level $*$ receives $k+(1-k)=1$.
+\end{proof}
+
+\begin{lemma}\label{dim}
+Let $A$ be extremal of order $n\ge2$, dimension $d$ and deficiency $\delta$. Then the $(d+1)$-dimensional matrix
+$A'(\alpha,a)=A(\alpha)$ is extremal of deficiency $\delta$.
+\end{lemma}
+
+\begin{proof}
+Summing over $a$ maps polyplexes of $A'$ to polyplexes of $A$ of the same weight. Conversely $K(\alpha)/n$ on each
+$(\alpha,a)$ is a polyplex of $A'$ of weight $|K|$, since its sums in the last direction are $|K|/n\le1$. So the maxima agree. If
+$(\alpha,a)$ is missing, let $K$ be a polydiagonal of $A$ with $\alpha$ added and $k=K(\alpha)\le1$. Put $k$ on $(\alpha,a)$. Split every other
+value of $K$ between the levels, a fraction $(1-k)/(n-k)$ going to $a$ and $1/(n-k)$ to each other level. These
+fractions add up to $1$. The other values have total $n-k$, so every level of the last direction gets sum $1$, and
+the other sums are those of $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(a)]
+Example~\ref{ten} satisfies the hypotheses of Lemma~\ref{order}. Apply this lemma $n-2$ times, then Lemma~\ref{dim} $d-10$ times.
+\end{proof}
+
+\section{Unbounded numerators}\label{fam}
+
+The idea is to take a weight vector with one tied pair of complementary subsets, and to use a second weight vector to
+break the tie. Let
+\[
+a=(50,44,29,23,23,17,17,5,5,5),\qquad \textstyle\sum a_i=218,
+\]
+and let $S_0=\bits{1100000111}$ and $S_1=\co{S_0}=\bits{0011111000}$.
+
+\begin{lemma}\label{gadget}
+Among the subset sums $a(S)$ of $a$, the values $108$ and $110$ do not occur, and $109$ occurs only for $S_0$ and $S_1$.
+There are numbers $x_S\ge0$, supported on sets with $a(S)=111$, such that with $z=-31/111$
+\[
+\sum_S x_S\1_S+z\,(\1_{S_0}-\1_{S_1})=(1,\dots,1).
+\]
+One choice is
+\begin{center}\normalfont\begin{tabular}{cr@{\qquad}cr@{\qquad}cr}
+\toprule
+$S$ & $111x_S$ & $S$ & $111x_S$ & $S$ & $111x_S$\\
+\midrule
+\bits{1100010000} & 50 & \bits{0100111101} & 10 & \bits{0110100111} & 18\\
+\bits{1100001000} & 16 & \bits{0100111011} & 10 & \bits{1001100111} & 42\\
+\bits{0101011110} & 10 & \bits{0111000111} & 28 & \bits{1010001111} & 34\\
+\bottomrule
+\end{tabular}\end{center}
+\end{lemma}
+
+\begin{proof}
+Consider a subset of weight $108$, $109$ or $110$. If it contains both $50$ and $44$, the remaining weight is between
+$14$ and $16$, so it consists of the three fives; this is $S_0$, of weight $109$. If it contains neither, its complement
+contains both and also has weight between $108$ and $110$; this gives $S_1$. If it contains exactly one of them, it needs a weight between $58$ and $60$,
+or between $64$ and $66$, from the other eight entries. Each of these is $-1$ modulo $6$, so the number chosen is at most
+two or at least six. Two give at most $52$ and six give at least $72$, a contradiction.
+Each displayed set has weight $111$. Summing the displayed numerators by coordinate gives
+$(142,142,80,80,80,80,80,142,142,142)$, and subtracting $31(\1_{S_0}-\1_{S_1})$ gives $111$ in every coordinate.
+\end{proof}
+
+\begin{theorem}\label{mult}
+Let $L$ be a vector of $m\ge1$ positive integers and $p,q$ positive integers with $\sum L_i=2q-p$, such that no subset sum of $L$ lies
+strictly between $q-p$ and $q$. Suppose that there is a polyplex $K$ on $\{R:L(R)=q\}$ whose sum over every
+hyperplane $\Gamma_{i,1}$ is $1$. Then $\{R:L(R)\ge q\}$ is extremal of order $2$ with deficiency $\delta=p/q$. Moreover
+the $10+m$ weights $L'=(q\,a,\,2L)$ satisfy the same hypotheses with $q'=111q$ and $p'=2p$. The deficiency is
+thus multiplied by $2/111$.
+\end{theorem}
+
+\begin{proof}
+\emph{Deficiency.} By the gap and the total, in each complementary pair one set has score at least $q$ and the other at most $q-p$. So a missing entry
+is completed by its complement. The cover $L_i/q$ on $\Gamma_{i,1}$, zero on $\Gamma_{i,0}$, has weight $W=2-p/q<2$, which excludes a polydiagonal. Counting
+$\sum_RK(R)L(R)$ in two ways gives $q|K|=\sum L_i$, so $|K|=W$, and $\delta=p/q$. As $K(\Gamma_{1,1})=1$, we have
+$W\ge1$ and $\delta\le1$.
+
+\emph{Gap for $L'$.} The total is $218q+2(2q-p)=2q'-p'$. Consider $(S,R)$. If $a(S)\ge111$ its score is at least $q'$. If
+$a(S)=109$ its score is $109q+2L(R)$, which is at least $q'$ or at most $q'-p'$. Otherwise $a(S)\le107$, the complement is in the first
+case, and the score is at most $q'-p'$.
+
+\emph{Polyplex for $L'$.} Let $y_0=(W+\delta z)/2$ and $y_1=(W-\delta z)/2$. These are positive because $|z|<1$ and $\delta\le1\le W$. Put mass
+$\tfrac{\delta}{2}x_S$ on $(S,\varnothing)$, and masses $\tfrac{y_0}{W}K(R)$ on $(S_0,R)$ and $\tfrac{y_1}{W}K(R)$ on $(S_1,R)$. Every point
+receiving positive mass has score $q'=111q=109q+2q$. The sums over the hyperplanes of level $1$ are, in the first ten directions,
+\[
+\tfrac\delta2\sum_S x_S\1_S+\tfrac W2(1,\dots,1)+\tfrac{\delta z}2(\1_{S_0}-\1_{S_1})=\tfrac{\delta+W}2(1,\dots,1)=(1,\dots,1),
+\]
+and in the last $m$ directions $(y_0+y_1)/W=1$. As above, double counting gives total weight
+$2-p'/q'$, so the sums at level $0$ are $1-p'/q'<1$, and the weighting is a polyplex.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(b)]
+Start from $m=1$, $L=(1)$, $p=q=1$, with $K$ the unit mass on $\{1\}$, and iterate $k$ times: the dimension is $10k+1$ and the
+deficiency $2^k/111^k$, which is in lowest terms. The covers vanish at level $0$, so Lemmas~\ref{order} and~\ref{dim} apply and
+give all $n\ge2$ and $d\ge10k+1$.
+\end{proof}
+
+For $k=1$ the weights are $(50,44,29,23,23,17,17,5,5,5,2)$ with threshold $111$.
+
+\section{Order 2 and threshold functions}\label{thr}
+
+Taranenko characterised the extremal matrices of order $2$ as the self-dual threshold Boolean functions
+\cite[Theorem~7 of arXiv version~3]{T2}. We recall the argument with the deficiency explicit; it uses
+\cite[Propositions~5.1 and~5.4 and Theorem~8.1]{T1}. Swapping the two levels of a direction, or permuting directions, preserves extremality
+and deficiency.
+
+\begin{proposition}\label{red}
+Let $A$ be extremal of order $2$ with deficiency $\delta$. After swapping levels in some directions there are
+$w_1,\dots,w_d\ge0$ of sum $2-\delta$ such that $w\cdot\alpha\ge1$ on $\supp(A)$ and $w\cdot\alpha\le1-\delta$ elsewhere, and exactly one of
+$\alpha,\co\alpha$ is in $\supp(A)$. Conversely, if $w\ge0$ and $\supp(A)=\{w\cdot\alpha\ge t\}$ contains exactly one of $\alpha,\co\alpha$ for
+every $\alpha$, then $A$ is extremal.
+\end{proposition}
+
+\begin{proof}
+Let $\lambda$ be an optimal cover, $|\lambda|=2-\delta$. If $\alpha$ is missing and $C(\alpha)>1-\delta$, then raising one weight $\lambda_{i,\alpha_i}$ by
+$\max(0,1-C(\alpha))<\delta$ covers $A$ with $\alpha$ added, with weight less than $2$. By~\eqref{dual} this contradicts the polydiagonal
+created by $\alpha$. So $C\le1-\delta$ off the support. Since $C(\alpha)+C(\co\alpha)=2-\delta$, the entries $\alpha,\co\alpha$ are neither both
+missing nor both present. An optimal polyplex has weight less than $2$, so in each direction one of the two hyperplanes has sum
+less than $1$, and $\lambda$ vanishes on it. Call it level $0$, and set
+$w_i=\lambda_{i,1}$.
+
+Conversely, let $s$ be the least value of $w\cdot\alpha$ on the support, attained at $\alpha$, and $T=\sum_i w_i$. As $\co\alpha$ is
+missing, $T-s<t\le s$. So $s>0$, and $w/s$ on level $1$ is a cover of weight $T/s<2$. Hence there is no polydiagonal. A missing entry is completed by its
+complement.
+\end{proof}
+
+Fix an extremal matrix $A$ of order $2$, with levels labelled as in the forward implication of Proposition~\ref{red}. In
+these coordinates the \emph{unit-gap linear program} minimises $T=\sum_i u_i$ over $u\ge0$ subject to
+$u\cdot\alpha-u\cdot\co\alpha\ge1$ for every $\alpha\in\supp(A)$. Define the \emph{optimal quota} by $Q=(T_{\min}+1)/2$.
+
+\begin{proposition}\label{quota}
+$Q=1/\delta$. So for order $2$ the conjecture says that the optimal quota is always an integer.
+\end{proposition}
+
+\begin{proof}
+If $u$ is feasible with sum $T$, then $u\cdot\alpha\ge(T+1)/2=:Q_u$ on the support. So $u/Q_u$ is a cover of weight
+$2-1/Q_u\ge2-\delta$, and $Q_u\ge1/\delta$. Conversely, with $w$ as in Proposition~\ref{red}, $u=w/\delta$ is feasible and
+$Q_u=\frac12\bigl(\frac{2-\delta}\delta+1\bigr)=1/\delta$.
+\end{proof}
+
+The optimal quota is $99/2$ for Example~\ref{ten} and $(111/2)^k$ for the family of Section~\ref{fam}.
+
+\section{Dimension 10 is minimal for order 2}\label{min}
+
+We prove Theorem~\ref{main}(c) by computer. After the level swaps of Proposition~\ref{red} and a permutation of directions,
+it suffices to consider self-dual threshold functions represented by $0\le w_1\le\cdots\le w_d$. We call these functions
+canonical, the entries of the support \emph{winners} and the others \emph{losers}. Entries are identified with sets of directions.
+
+\emph{Enumeration.} Every winner strictly outweighs its complement, so a sufficiently small perturbation preserves the
+table and gives $0<w_1<\cdots<w_d$. This open cone is convex. A generic polygonal path in it between two representatives avoids
+intersections of distinct walls $w(S)=w(\co S)$ and meets walls only transversally. Here $S$ and $\co S$ define the same
+wall. At a crossing the outgoing winner $S$ is replaced by $\co S$. Deleting $1$ from $S$ when present, or replacing
+$i+1\in S$ by $i\notin S$, strictly decreases its score at the crossing. Every such neighbour therefore loses just before
+the crossing. Call a winner with this property \emph{shift-minimal}.
+
+Starting with $\{\alpha:\alpha_d=1\}$, we process each accepted table by replacing each nonempty proper shift-minimal winner,
+one at a time, by its complement. The empty and full sets cannot tie in the open cone. We test each distinct table
+encountered once. Following the path from the starting chamber to any target chamber proves completeness, provided the
+rejection tests below are sound.
+
+\emph{Certificates.} Floating-point linear programming suggests candidates. The decisive checks use integer arithmetic.
+Each accepted table has a sorted feasible rational vector $u$ with $m=(\sum_i u_i+1)/2$ integral. The tables are self-dual by
+construction, so precisely the winners have score at least $m$. If $u_1>0$, the program also verifies a nonnegative
+weighting on winners of score $m$ with all level-$1$ sums equal to $1$. Double counting gives total weight
+$\sum_i u_i/m=2-1/m$. Thus the level-$0$ sums are $1-1/m$, and the cover $u/m$ on level $1$ proves optimality, so
+$\delta=1/m$. Every variable is essential, since deleting it from a tight winner containing it gives a loser. If $u_1=0$, the first
+variable is inessential. Deleting it gives a canonical table in dimension $d-1$ with the same deficiency by
+Lemma~\ref{dim}, and we use the result in that dimension. For $d=1$ the only canonical table has $u_1=1$.
+
+Each rejected table has nonnegative integers $y_\alpha$ on its winners, not all zero, such that
+$v=\sum_\alpha y_\alpha(2\alpha-\1)$ has nonpositive suffix sums. With $w_0=0$ we have
+$v\cdot w=\sum_{i=1}^d(w_i-w_{i-1})\sum_{j=i}^d v_j\le0$ throughout the cone. A representation there would make every
+winning margin positive, a contradiction.
+
+The runs for $d=1,\dots,9$ all terminated, with assertions enabled and no failure; see Table~\ref{small}.
+
+\begin{table}[!h]\centering
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+$d$ & 1&2&3&4&5&6&7&8&9\\
+\midrule
+canonical functions & 1&1&2&3&7&21&135&2470&175428\\
+\quad depending on all variables & 1&0&1&1&4&14&114&2335&172958\\
+rejected in the cone & 0&1&0&0&0&0&0&0&99783\\
+largest $m$ (all variables) & 1&--&2&3&5&9&18&40&105\\
+\bottomrule
+\end{tabular}
+\caption{Order $2$, dimension $d\le9$: all deficiencies are $1/m$. The third row counts distinct tables met by this search, not all
+nonthreshold functions.}\label{small}
+\end{table}
+
+\section{Relation to earlier work}\label{prior}
+
+\textbf{Freixas and Kurz.} Example~(4) on p.~27 of the arXiv version of \cite{FK} has class sizes $(8,99,10)$ and a
+type-preserving minimum-sum real representation with weights $(17,21/2,9/2)$ and quota $51$. Adjoin a voter of weight
+$2239/2$, double all weights and choose a new threshold of $2341$. The class sizes are $(8,99,10,1)$, the weights are
+$(34,21,9,2239)$ and their total is $4680$. If a subset had weight $2340$, we could take its complement if necessary to
+include the new voter. Then $34a+21b+9c=101$. Reduction modulo $3$ and $0\le a\le2$ force $a=2$, leaving $7b+3c=11$, which
+has no nonnegative integer solution. Give total masses $\frac{2339}{2341}$, $\frac{1229}{2341}$, $\frac{785}{2341}$,
+$\frac{327}{2341}$ to the profiles $(7,98,5,0)$, $(0,1,9,1)$, $(3,0,0,1)$, $(0,4,2,1)$, which all have sum $2341$, spread uniformly over the subsets of each
+profile. Each
+voter belongs to subsets of total mass $1$, and the remaining mass is $2339/2341<1$. So Theorem~\ref{mult} (first part) gives an
+extremal matrix of order $2$ and dimension $118$ with deficiency $2/2341$. So a game printed before the conjecture was stated yields a counterexample after this short step. The added voter, the new
+threshold and the proof of optimality are ours; the game is theirs. We have not found this consequence stated anywhere.
+
+The paper \cite{FK} studies weighted games, not extremal matrices. Its remark that the authors ``do not think that the denominators are bounded by a
+constant'' concerns type-preserving representations of games with three voter types. In our self-dual family the
+optimal quota is $111^k/2^k$ in lowest terms. This gives unbounded quota denominators with no restriction on the number of
+types and leaves the three-type issue unresolved.
+
+\textbf{Muroga, Tsuboi and Baugh.} The paper \cite{MTB} computes optimum weights for all self-dual threshold functions of up to
+nine variables, up to equivalence, and counts $175428$ of them. The last two rows of \cite[Table~I]{MTB} refer to
+self-dual functions on $n+1$ variables and agree with the first two rows of Table~\ref{small}. In their program (1)--(4), $w_0=0$ for such functions, and
+complementation makes the losing inequalities redundant. Writing the signed inputs as $2\alpha-\1$ gives our unit-gap
+program. Their threshold $T$ in (18) is our $Q$. The paper reports two functions having an extreme optimum solution with fractional weights (Table~V),
+with integral thresholds $31$ and $35$. The other extreme optimum solutions are integral. Vertices created solely by the
+ordering constraints (6) are excluded from this count \cite[p.~820]{MTB}. An integral optimum of the unit-gap
+program has odd sum, because some gap equals $1$, so its quota is an integer. Hence part (c) of Theorem~\ref{main} can be read off
+that paper. Our enumeration gives a second verification, using exact certificates. Functions with two integral extreme optima, listed in their Table~IV, also have fractional optima which are not extreme. Table~IV is the source of the counterexamples
+of \cite{T2} to Conjectures 3.4 and 3.9.
+
+\section{Further questions}
+
+\begin{itemize}\itemsep2pt
+\item Does any extremal matrix of order $n\ge3$ and dimension $3\le d\le9$ have a deficiency that is not a unit fraction?
+\item Which rational numbers occur as deficiencies of extremal matrices, and how small can the deficiency be for given $n$ and
+$d$? These are the two parts of \cite[Question~3.5]{T1}.
+\item Is the numerator in lowest terms bounded when the dimension is fixed and the order varies?
+\item Is every extremal matrix diagonally extremal \cite[Conjecture~3.11]{T1}? This means that
+adding any missing entry creates an ordinary diagonal, a set of $n$ support entries meeting every hyperplane once. It holds for order $2$.
+\end{itemize}
+
+\section{Reproducibility and use of AI systems}
+
+The supplement contains the programs below. Python assertions must be enabled.
+\texttt{verify.py} checks the certificate of Example~\ref{ten} with the standard library only. \texttt{verify\_z3.py} starts from the
+weights $(56,50,41,37,36,26,16,12,5,4)$ with threshold $142$, compares the two supports on all $1024$ inputs, and proves
+optimality and uniqueness with Z3. \texttt{extension.py} checks the two lemmas of Section~\ref{ext} at $(d,n)=(10,3)$ and
+$(11,2)$. \texttt{family.py} checks Lemma~\ref{gadget} and the cases $1\le k\le3$, and \texttt{family\_z3.py} checks $k=1$ with Z3.
+\texttt{freixas\_kurz.py} checks the example of dimension $118$. To reproduce Table~\ref{small}, run
+\texttt{python certify\_small.py d 3} for each \texttt{d} from $1$ to $9$ (the last argument is the number of processes); the
+file \texttt{certify\_small.log} records the environment and the results. All decisive checks are exact.
+
+The results of this note were found and checked with AI systems (Claude Opus 5.6, \mbox{GPT-6.3} Astra), which also wrote the text and the programs.
+
+\begin{thebibliography}{9}
+\bibitem{FK} J. Freixas and S. Kurz, On minimum integer representations of weighted games, \emph{Mathematical Social Sciences}
+\textbf{67} (2014), 9--22. \href{https://doi.org/10.1016/j.mathsocsci.2013.10.005}{doi:10.1016/j.mathsocsci.2013.10.005}. Example quoted from
+\href{https://arxiv.org/abs/1103.0868v2}{arXiv:1103.0868v2}.
+\bibitem{MTB} S. Muroga, T. Tsuboi and C. R. Baugh, Enumeration of threshold functions of eight variables, \emph{IEEE Transactions on
+Computers} \textbf{C-19} (1970), no.~9, 818--825. \href{https://doi.org/10.1109/T-C.1970.223046}{doi:10.1109/T-C.1970.223046}.
+\bibitem{T1} A. A. Taranenko, On the K\"onig--Hall--Egerv\'ary theorem for multidimensional matrices and multipartite hypergraphs,
+\emph{Discrete Mathematics} \textbf{344} (2021), no.~8, 112447.
+\href{https://doi.org/10.1016/j.disc.2021.112447}{doi:10.1016/j.disc.2021.112447}. Numbering of
+\href{https://arxiv.org/abs/1811.09981v2}{arXiv:1811.09981v2}.
+\bibitem{T2} A. A. Taranenko, Multidimensional threshold matrices and extremal matrices of order 2, \emph{Siberian Electronic
+Mathematical Reports} \textbf{20} (2023), no.~2, 1052--1063.
+\url{http://geodesic.mathdoc.fr/item/SEMR_2023_20_2_a36/},
+\href{https://arxiv.org/abs/2210.12405v3}{arXiv:2210.12405v3}.
+\end{thebibliography}
+\end{document}
